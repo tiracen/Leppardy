@@ -545,7 +545,10 @@ io.on("connection", function(socket) {
 
     io.to(roomCode).emit("playersUpdated", game.players)
     if (correct){
-      endQuestion(roomCode)
+      game.buzzersOpen = false
+      game.buzzedPlayer = null
+      game.answerRevealed = false
+      game.gamePhase = "reading"
     } else {
       game.lockedOutPlayers.push(player.id)
       game.buzzedPlayer = null

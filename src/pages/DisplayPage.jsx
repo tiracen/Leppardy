@@ -42,31 +42,32 @@ function DisplayPage() {
     }
   }, [])
 
-  if (!joined) {
-    return (
-      <div>
-        <h1>Join as Display</h1>
+  function renderScreen() {
+    if (!joined) {
+      return (
+        <div>
+          <h1>Join as Display</h1>
 
-        <input
-          placeholder="Room Code"
-          value={roomCode}
-          onChange={event => setRoomCode(event.target.value)}
-        />
+          <input
+            placeholder="Room Code"
+            value={roomCode}
+            onChange={event => setRoomCode(event.target.value)}
+          />
 
-        <button onClick={joinDisplay}>
-          Join Display
-        </button>
+          <button onClick={joinDisplay}>
+            Join Display
+          </button>
 
-        <p>{error}</p>
-      </div>
-    )
-  }
+          <p>{error}</p>
+        </div>
+      )
+    }
 
-  if (gameState === null) {
-    return <h1>Loading...</h1>
-  }
+    if (gameState === null) {
+      return <h1>Loading...</h1>
+    }
 
-  if (!gameState.gameStarted){
+    if (!gameState.gameStarted){
     return (
       <div className="display-lobby">
         <h1>Hii</h1>
@@ -85,7 +86,7 @@ function DisplayPage() {
   }
 
   return (
-    <div className = "display-page">
+    <>
       {gameState.gamePhase === "board" && (
         <Board
           categories = {gameState.categories}
@@ -118,8 +119,14 @@ function DisplayPage() {
         players={gameState.players}
         readOnly={true}
       />
-    </div>
+    </>
   )
+  }
+
+  return (
+    <div className="game">{renderScreen()}</div>
+  )
+
 }
 
 export default DisplayPage
