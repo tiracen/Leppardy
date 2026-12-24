@@ -132,8 +132,6 @@ function HostPage() {
       setCategories(gameState.categories)
     }
 
-    socket.on('gameState', handleGameState)
-
     function handleConnect() {
       const savedHost = localStorage.getItem("leppardyHost");
 
@@ -280,7 +278,7 @@ function HostPage() {
       {
         gamePhase === 'reading' && (
 
-          <QuestionScreen selectedClue={selectedClue} revealAnswer={revealAnswer} AnswerRevealed={answerRevealed} skipQuestion={skipQuestion} />
+          <QuestionScreen selectedClue={selectedClue} revealAnswer={revealAnswer} answerRevealed={answerRevealed} skipQuestion={skipQuestion} />
 
         )
 
