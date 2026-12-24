@@ -1,13 +1,10 @@
-import { io } from "socket.io-client"
+import { io } from "socket.io-client";
 
-const socket = io(`http://${window.location.hostname}:3001`)
+const socket = io(
+  import.meta.env.VITE_SERVER_URL ||
+  `http://${window.location.hostname}:3001`
+);
 
-socket.on("connect", function() {
-  console.log("Connected to server:", socket.id)
-})
+console.log("Backend URL:", import.meta.env.VITE_SERVER_URL);
 
-socket.on("connect_error", function(error) {
-  console.log("Connection failed:", error.message)
-})
-
-export default socket
+export default socket;

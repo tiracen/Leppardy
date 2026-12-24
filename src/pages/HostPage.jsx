@@ -280,7 +280,7 @@ function HostPage() {
       {
         gamePhase === 'reading' && (
 
-          <QuestionScreen selectedClue={selectedClue} revealAnswer={revealAnswer} setAnswerRevealed={answerRevealed} skipQuestion={skipQuestion} />
+          <QuestionScreen selectedClue={selectedClue} revealAnswer={revealAnswer} AnswerRevealed={answerRevealed} skipQuestion={skipQuestion} />
 
         )
 
