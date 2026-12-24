@@ -1,0 +1,153 @@
+[
+  {
+    "name": "chung lai chew",
+    "clues": [
+      {
+        "value": 200,
+        "question": "This is the phrase on that blue hoodie aaron wears all the time",
+        "answer": "What is original"
+      },
+      {
+        "value": 400,
+        "question": "this is the prime minister of israel",
+        "answer": "Who is Gadi Eisenkot"
+      },
+      {
+        "value": 600,
+        "question": "what lunch do they serve on mondays",
+        "answer": "idk lol"
+      },
+      {
+        "value": 800,
+        "question": "This is how many days the last AO3 outage lasted",
+        "answer": "What is 17"
+      },
+      {
+        "value": 1000,
+        "question": "My discord friend nickname for tanvi",
+        "answer": "Shimp Fry Rice"
+      }
+    ]
+  },
+  {
+    "name": "geography",
+    "clues": [
+      {
+        "value": 200,
+        "question": "The country located roughly 24.5°N to 49.4°N latitude and 67.0°W to 124.8°W longitude",
+        "answer": "What is the USA"
+      },
+      {
+        "value": 400,
+        "question": "The country located at roughly 8°4′ N to 37°6′ N latitude and 68°7′ E to 97°25′ E longitude",
+        "answer": "What is India"
+      },
+      {
+        "value": 600,
+        "question": "The country located at roughly 18°N to 53°N and 73°E to 135°E",
+        "answer": "What is China?"
+      },
+      {
+        "value": 800,
+        "question": "The country located at roughly 47°N and 55°N latitude and 5°E and 16°E longitude. ",
+        "answer": "What is Germany?"
+      },
+      {
+        "value": 1000,
+        "question": "The country located at roughly 39°N and 44°N latitude and 69°E and 81°E longitude. It's flag features a red field with a yellow sun in the center and a depiction of a tündük.",
+        "answer": "What is Kyrgyzstan?"
+      }
+    ]
+  },
+  {
+    "name": "trade in the indian ocean",
+    "clues": [
+      {
+        "value": 200,
+        "question": "A really interesting Harry Potter fanfiction",
+        "answer": "What is (My Immortal/Manacled)"
+      },
+      {
+        "value": 400,
+        "question": "Cooper's Hill ________ rolling and wake",
+        "answer": "What is cheese?"
+      },
+      {
+        "value": 600,
+        "question": "18*2/(5+7)",
+        "answer": "What is 3?"
+      },
+      {
+        "value": 800,
+        "question": "Name literally any VALORANT agent",
+        "answer": "Go on then",
+        "type": "boost"
+      },
+      {
+        "value": 1000,
+        "question": "The answer to the second question asked this game",
+        "answer": "?"
+      }
+    ]
+  },
+  {
+    "name": "astrophysics",
+    "clues": [
+      {
+        "value": 200,
+        "question": "This object supposedly fell on Isaac Newton's head.",
+        "answer": "What is an apple?"
+      },
+      {
+        "value": 400,
+        "question": "The distance light travels in a vacuum in 1/299,792,458 of a second.",
+        "answer": "What is 1 meter?"
+      },
+      {
+        "value": 600,
+        "question": "One of the top 3 apples on AppleRankings.com",
+        "answer": "What is (SweeTango/Lucy Glo/Pink Lady)"
+      },
+      {
+        "value": 800,
+        "question": "This galaxy 50 kiloparsecs away from the Milky Way is the second or third closest one.",
+        "answer": "What is the Large Magellanic Cloud?"
+      },
+      {
+        "value": 1000,
+        "question": "An apple variety discovered in a back garden in Luton, Bedfordshire, UK",
+        "answer": "What is Clarendon Blush?"
+      }
+    ]
+  },
+  {
+    "name": "owcs",
+    "clues": [
+      {
+        "value": 200,
+        "question": "name one of my three favorite ow streamers that also played pro last year",
+        "answer": "pge or sugarfree or infekted"
+      },
+      {
+        "value": 400,
+        "question": "this is a hero in overwatch",
+        "answer": "who is (i dont feel like typing allat)"
+      },
+      {
+        "value": 600,
+        "question": "this country has won an overwatch world cup (3 possible answers)",
+        "answer": "saudi arabia, usa, south korea"
+      },
+      {
+        "value": 800,
+        "question": "This streamer won the most recent Block Wars event on the purple pelicans team (5 possible)",
+        "answer": "Who is (PGE/Purpled/SmallFryz/Arky/FerreMC)"
+      },
+      {
+        "value": 1000,
+        "question": "this member of the sfam has never played professional overwatch",
+        "answer": "who is ludwig ahgren"
+      }
+    ]
+  }
+]
