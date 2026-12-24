@@ -24,8 +24,30 @@ function PlayerPage() {
       socket.emit("buzz");
     }
   }
+  function leaveRoom() {
+    if (socket.connected) {
+      socket.emit("leaveRoom")
+    }
+  }
 
   useEffect(function() {
+
+    function handleRoomLeft() {
+      localStorage.removeItem("leppardyPlayer")
+
+      setJoined(false)
+      setGameStarted(false)
+      setCanBuzz(false)
+      setRoomCode("")
+      setError("")
+    }
+
+    function handleRoomDeleted() {
+      handleRoomLeft()
+      setError("The host has deleted the room.")
+    }
+    socket.on("roomLeft", handleRoomLeft)
+    socket.on("roomDeleted", handleRoomDeleted)
 
     function handleGameJoined(player) {
       setJoined(true);
@@ -104,6 +126,8 @@ function PlayerPage() {
       );
     }
 
+    
+
     socket.on("gameJoined", handleGameJoined);
     socket.on("joinError", handleJoinError);
     socket.on("gameState", handleGameState)
@@ -115,9 +139,40 @@ function PlayerPage() {
       socket.off("connect", handleConnect);
       socket.off("disconnect", handleDisconnect);
       socket.off("reconnectError", handleReconnectError);
+      socket.off("roomLeft", handleRoomLeft)
+      socket.off("roomDeleted", handleRoomDeleted)
     };
 
   }, []);
+
+  useEffect(function() {
+    function handleKeyDown(event) {
+      if (event.code !== "Space") {
+        return;
+      }
+
+      if (!joined || !gameStarted) {
+        return;
+      }
+
+      event.preventDefault();
+
+      if (event.repeat) {
+        return;
+      }
+
+      if (socket.connected && canBuzz) {
+        socket.emit("buzz");
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return function() {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+
+  }, [joined, gameStarted, canBuzz]);
 
   if (joined) {
     return (
@@ -126,13 +181,19 @@ function PlayerPage() {
         <h2>Room: {roomCode}</h2>
 
         {gameStarted ? (
-          <button 
+          <button
+            className="buzz-button"
             onClick={handleBuzz}
             disabled={!canBuzz}
-          >Buzz In</button>
+          >
+            {canBuzz ? "BUZZ IN" : "LOCKED"}
+          </button>
         ) : (
           <p>Waiting for the host...</p>
         )}
+        <button onClick={leaveRoom}>
+          Leave Room
+        </button>
       </div>
     );
   }

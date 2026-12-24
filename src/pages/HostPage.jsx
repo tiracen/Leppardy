@@ -98,8 +98,35 @@ function HostPage() {
       correct: correct,
     })
   }
+  function deleteRoom() {
+    const confirmed = window.confirm(
+      "Are you sure you want to delete this room?"
+    )
+
+    if (confirmed && socket.connected) {
+      socket.emit("deleteRoom", roomCode)
+    }
+  }
 
   useEffect(function() {
+
+    function handleRoomDeleted() {
+      localStorage.removeItem("leppardyHost")
+
+      setRoomCode(null)
+      setPlayers([])
+      setGameStarted(false)
+      setGamePhase("board")
+      setSelectedClue(null)
+      setUsedClues([])
+      setBuzzedPlayer(null)
+      setLockedOutPlayers([])
+      setAnswerRevealed(false)
+      setCategories(defaultCategories)
+      setRecovering(false)
+      setConnectionError("")
+    }
+    socket.on("roomDeleted", handleRoomDeleted)
 
     function handleGameCreated(data) {
       setRoomCode(data.roomCode);
@@ -192,7 +219,7 @@ function HostPage() {
     return function() {
       socket.off("gameCreated", handleGameCreated);
       socket.off("gameState", handleGameState);
-
+      socket.off("roomDeleted", handleRoomDeleted)
       socket.off("connect", handleConnect);
       socket.off("disconnect", handleDisconnect);
       socket.off("hostReconnected", handleHostReconnected);
@@ -255,6 +282,9 @@ function HostPage() {
         >
           Start Game
         </button>
+        <button className="delete-room-button" onClick={deleteRoom}>
+          Delete Room
+        </button>
       </div>
     );
   }
@@ -301,6 +331,9 @@ function HostPage() {
       }
 
       <Scoreboard players={players} updateScore={updateScore} />
+      <button className="delete-room-button" onClick={deleteRoom}>
+        Delete Room
+      </button>
 
 
     </main>

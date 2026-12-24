@@ -31,14 +31,23 @@ function DisplayPage() {
       setGameState(updatedGameState)
     }
 
+    function handleRoomDeleted() {
+      setJoined(false)
+      setGameState(null)
+      setRoomCode("")
+      setError("The host has deleted the room.")
+    }
+
     socket.on("displayJoined", handleDisplayJoined)
     socket.on("displayError", handleDisplayError)
     socket.on("gameState", handleGameState)
+    socket.on("roomDeleted", handleRoomDeleted)
 
     return function() {
       socket.off("displayJoined", handleDisplayJoined)
       socket.off("displayError", handleDisplayError)
       socket.off("gameState", handleGameState)
+      socket.off("roomDeleted", handleRoomDeleted)
     }
   }, [])
 

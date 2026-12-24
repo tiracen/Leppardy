@@ -624,6 +624,94 @@ io.on("connection", function(socket) {
 
     broadcastGameState(roomCode);
   });
+
+  socket.on("leaveRoom", function() {
+    const roomCode = socket.data.roomCode
+    const game = games[roomCode]
+
+    if (!game) {
+      return
+    }
+
+    const player = game.players.find(function(player) {
+      return player.socketId === socket.id
+    })
+
+    if (!player) {
+      return
+    }
+
+    game.players = game.players.filter(function(p) {
+      return p.id !== player.id
+    })
+
+    // Remove the player's reconnection token
+    for (const token in game.playerTokens) {
+      if (game.playerTokens[token] === player.id) {
+        delete game.playerTokens[token]
+      }
+    }
+
+    game.lockedOutPlayers = game.lockedOutPlayers.filter(
+      id => id !== player.id
+    )
+
+    // Handle a player leaving while answering
+    if (game.buzzedPlayer === player.id) {
+      game.buzzedPlayer = null
+      game.gamePhase = "reading"
+      game.buzzersOpen = false
+    }
+
+    if (game.wagerPlayer === player.id) {
+      game.wagerPlayer = null
+      game.wager = null
+      game.buzzersOpen = false
+    }
+
+    if (game.lockedOutPlayers.length === game.players.length) {
+      game.buzzersOpen = false
+    }
+
+    socket.leave(roomCode)
+      socket.data.roomCode = null
+
+      socket.emit("roomLeft")
+
+      broadcastGameState(roomCode)
+      scheduleRoomCleanup(roomCode)
+    })
+
+    socket.on("deleteRoom", function(roomCode) {
+    const game = games[roomCode]
+
+    if (!game) {
+      return
+    }
+
+    if (game.hostId !== socket.id) {
+      return
+    }
+
+    io.to(roomCode).emit("roomDeleted")
+
+    const room = io.sockets.adapter.rooms.get(roomCode)
+
+    if (room) {
+      for (const socketId of room) {
+        const client = io.sockets.sockets.get(socketId)
+
+        if (client) {
+          client.data.roomCode = null
+        }
+      }
+    }
+
+    io.in(roomCode).socketsLeave(roomCode)
+
+    cancelRoomCleanup(roomCode)
+    delete games[roomCode]
+  })
 });
 
 const PORT = process.env.PORT || 3001;
